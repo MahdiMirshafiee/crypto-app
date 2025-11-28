@@ -23,14 +23,14 @@ function Chart({ chart, setChart }) {
   };
   return (
     <div className={styles.container}>
-      <span className={styles.cross} onClick={() => setChart(null)}>
-        X
-      </span>
       <div className={styles.chart}>
         <div className={styles.name}>
           <img src={chart.coin.image} alt={chart.coin.name} />
           <p>{chart.coin.name}</p>
         </div>
+          <span className={styles.cross} onClick={() => setChart(null)}>
+        X
+      </span>
         <div className={styles.graph}>
           <ChartComponent data={convertData(chart, type)} type={type} />
         </div>
@@ -48,15 +48,15 @@ function Chart({ chart, setChart }) {
         <div className={styles.details}>
           <div>
             <p>Prices:</p>
-            <span>${chart.coin.current_price.toLocaleString()}</span>
+            <span>${chart.coin.current_price?.toLocaleString()}</span>
           </div>
           <div>
             <p>ATH:</p>
-            <span>${chart.coin.ath.toLocaleString()}</span>
+            <span>${chart.coin.ath?.toLocaleString()}</span>
           </div>
           <div>
             <p>Market Cap:</p>
-            <span>{chart.coin.market_cap.toLocaleString()}</span>
+            <span>{chart.coin.market_cap?.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -76,7 +76,7 @@ const ChartComponent = ({ data, type }) => {
   };
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart width={400} height={400} data={data}>
+      <LineChart data={data}>
         <Line
           type="monotone"
           dataKey={type}
