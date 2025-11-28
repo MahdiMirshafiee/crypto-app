@@ -64,4 +64,8 @@
   .table th {
     padding: 0 10px;
   }
+
+  .container {
+    min-height: auto; 
+  }
 }
