@@ -1,13 +1,28 @@
 import React, { useEffect, useState } from "react";
-import { searchCoin } from "../../services/cryptoAPI";
+import { getCoinData, marketChart, searchCoin } from "../../services/cryptoAPI";
 import toast from "react-hot-toast";
 import { RotatingLines } from "react-loader-spinner";
 import styles from "./Search.module.css";
 
-function Search({ currency, setCurrency }) {
+function Search({ currency, setCurrency, setChart }) {
   const [text, setText] = useState("");
   const [coins, setCoins] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  const showHandler = async (coin) => {
+    try {
+      const res = await fetch(marketChart(coin.id));
+      const json = await res.json();
+      const resc = await fetch(getCoinData(coin.id));
+      const marketJson = await resc.json();
+      const marketCoin =
+        Array.isArray(marketJson) && marketJson.length ? marketJson[0] : {};
+      setChart({ ...json, coin: marketCoin });
+    } catch (error) {
+      setChart(null);
+      toast.error(error.message);
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -63,7 +78,7 @@ function Search({ currency, setCurrency }) {
           )}
           <ul>
             {coins.map((coin) => (
-              <li key={coin.id}>
+              <li key={coin.id} onClick={() => showHandler(coin)}>
                 <img src={coin.thumb} alt={coin.name} />
                 <p>{coin.name}</p>
               </li>
