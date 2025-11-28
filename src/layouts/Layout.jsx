@@ -4,7 +4,7 @@ function Layout({children}) {
   return <>
   <header className={styles.header}>
     <h1>Crypto App</h1>
-    <p>Top 100 crypto price data </p>
+    <p>Crypto Market Tracker</p>
   </header>
   {children}
   <footer className={styles.footer}>
